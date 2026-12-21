@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khorwal Assistant — Live Vision & Voice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Khorwal Assistant</h1>
+        <p class="subtitle">Voice + Camera + Quick E-Commerce & Study Tools</p>
+      </div>
+      <span id="statusBadge" class="badge">Ready</span>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="video-box">
+          <video id="videoPreview" autoplay playsinline muted></video>
+          <canvas id="snapCanvas" class="hidden"></canvas>
+          <div id="orb" class="orb" aria-hidden="true"></div>
+        </div>
+
+        <div class="controls">
+          <button id="camBtn" type="button">Camera On</button>
+          <button id="micBtn" type="button">Bolkar Poocho</button>
+          <button id="snapBtn" type="button">Dekho & Batao</button>
+          <button id="stopVoiceBtn" type="button" class="secondary">Voice Stop</button>
+        </div>
+
+        <div class="config">
+          <label for="systemPromptInput">Assistant Rules (System Prompt)</label>
+          <textarea id="systemPromptInput" rows="3">Tum Sachin ke personal AI assistant ho (Merta City, Rajasthan). Hinglish mein short, clear aur practical jawab do. Jab camera frame aaye to product/label/defect ya notes dhyan se dekho. Kisi bhi payment ya external message se pehle confirmation lo.</textarea>
+        </div>
+      </section>
+
+      <section class="panel chat-panel">
+        <div id="chatLog" class="chat-log"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="promptInput" type="text" placeholder="Sawal likhein ya 'Bolkar Poocho' dabayein..." required />
+          <button type="submit">Bhejo</button>
+        </form>
+
+        <div class="quick-tools">
+          <button type="button" id="marginBtn">Margin Check (Cost 250, Sell 499)</button>
+          <button type="button" id="clearBtn" class="secondary">Clear Chat</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
